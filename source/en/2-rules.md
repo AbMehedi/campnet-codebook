@@ -136,6 +136,34 @@ Annotate the underlying propaganda technique, not the presence of irony or sarca
 - **Reported abuse:** if the post only reports someone else's threat or insult neutrally, do not tick `abuse/threat` (compare Section 2.8). Tick it if the post supports the threat or insult, or adds its own.
 - **Chants that call for a death:** tick `abuse/threat` on a chant such as "ওর ফাঁসি চাই" *(we want them hanged)*, and also label it `OTHER: Slogans`. If the post only reports the chant neutrally, do not tick.
 
+#### What each word means
+
+| Term | Definition | Example (invented) |
+|---|---|---|
+| Threat | Says or implies that the writer or their side will harm a person or group. | "রাস্তায় বের হলে তোর হাত-পা ভেঙে দেব।" *(If you step outside, we will break your arms and legs.)* |
+| Call to violence | Urges others to harm a person or group, or demands their death. | "ওদের যেখানে পাবেন, সেখানেই পেটান।" *(Beat them wherever you find them.)* |
+| Sexual harassment | Sexual insults, unwanted sexual remarks or sexual threats aimed at a person or group. | A sexual remark about a woman's body under her photo. |
+| Plain insult | Abusive or degrading words aimed at a person or group. If the insult is also a label, label it `NC` too. | "তুই একটা গাধা।" *(You are a donkey.)* → tick, and `NC` on "গাধা" |
+
+Not enough for a tick by itself:
+
+- criticism, even if harsh: "এই সিদ্ধান্ত ভুল, মন্ত্রী ব্যর্থ।" *(This decision is wrong; the minister has failed.)*
+- a warning in which nobody threatens harm: "এই চুক্তি হলে দেশ শেষ।" *(If this deal goes through, the country is finished.)* Check `FP` instead.
+- a demand for legal action: "দোষীদের বিচার চাই।" *(We want the guilty put on trial.)*
+
+#### How this differs from a persuasion technique
+
+A persuasion technique is **how** a post tries to change what readers think or do. A threat, insult or harassment is **harmful content** aimed at someone. A post can have one, both or neither, so check them separately.
+
+| Example (invented) | Technique | `abuse/threat` |
+|---|---|---|
+| "ওরা এলে দেশ শেষ, ওদের ভোট দেবেন না।" *(If they come, the country is finished; do not vote for them.)* | `FP` | no |
+| "কাল তোর বাড়ি এসে তোকে মারব।" *(Tomorrow I will come to your house and beat you.)* | `NONE` | tick |
+| "এই দালালদের যেখানে পাবেন, পেটান।" *(Beat these stooges wherever you find them.)* | `NC` on "দালালদের" | tick |
+| "আজ বিকেল ৫টায় মাঠে খেলা আছে।" *(There is a match on the field at 5 p.m. today.)* | `NONE` | no |
+
+`FP` and a threat are easy to mix up. `FP` warns the **reader** of a danger, to win support. A threat says that the writer or their side will harm the **target**.
+
 ### 2.11 Fixed phrases are not evidence (v0.4)
 
 - Do not mark a word as evidence when it is part of a **fixed phrase** that the writer did not choose for effect:
