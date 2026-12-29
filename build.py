@@ -50,6 +50,7 @@ def inline(text: str) -> str:
     text = html.escape(text.replace("\\|", "|").replace("\\*", "\x01"))
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", text)
+    text = re.sub(r"\[([^\]]+)\]\(((?:https?://|mailto:)[^)\s]+)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(
         r"(Sections? )([0-9০-৯]+(?:\.[0-9০-৯]+)?)",
         lambda m: link(m[1] + m[2], m[2].translate(DIGITS)), text)
@@ -245,7 +246,8 @@ def language(lang: str, only: list[str]) -> dict[str, object]:
         "tieIntro": render(sections(src / "4-tie-breakers.md")[0]),
         "rules": {n: {k: t[k] for k in strip} for n, t in rules.items()},
         "pairs": pairs, "docs": {"learn": page("1-purpose", "2-rules"),
-                                 "fix": page("6-image-text"), "about": about},
+                                 "fix": page("6-image-text"), "about": about,
+                                 "join": page("join")},
         "flow": render(flow), "cues": pane(render(cues)),
     }
     for ref in re.findall(r'data-ref=\\?"([\d.]+)', json.dumps(data)):

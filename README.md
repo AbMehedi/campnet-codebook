@@ -12,6 +12,7 @@ It is available in English and Bangla.
 - **Learn:** the purpose and the general rules.
 - **Label a post:** each technique, with its tie-breakers and rules beside it.
 - **Fix image text:** how to correct the machine-read text of an image.
+- **Join us:** how to apply as an annotator.
 - **About:** definitions for the paper, changelog, glossary and references.
 
 The labels are based on SemEval-2024 Task 4. The full references are in
