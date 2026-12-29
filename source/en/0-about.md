@@ -1,7 +1,7 @@
 # CampNet Propaganda Codebook
 
 - **Version:** 1 (draft)
-- **Date:** 2026-12-29
+- **Date:** 2026-12-30
 - **Status:** draft (supervisor review pending)
 - **Authors:** [maintainer: @AbMehedi]
 - **Based on:** SemEval-2024 Task 4 (Dimitrov et al., 2024), co-supervisor feedback Dec 2026. Definitions adapted from SemEval-2021 Task 6 (Dimitrov et al., 2021), which the 2024 paper refers to for definitions, and from the SemEval-2023 Task 3 annotation guidelines (Piskorski et al., 2023, JRC132862). Full references are in Appendix B.

@@ -133,6 +133,8 @@ Annotate the underlying propaganda technique, not the presence of irony or sarca
 - Label the techniques the post *also* uses: a label inside the insult → `NC`; a stand-alone chant such as "ওর ফাঁসি চাই" → `OTHER: Slogans` (Section 4.9).
 - If the post uses no technique, label `NONE`. Do **not** use `OTHER` for threats or abuse.
 - Tick `abuse/threat` on these posts so they can be filtered later. It is a flag, not a technique: with no technique in the post, also tick `NONE`.
+- **Reported abuse:** if the post only reports someone else's threat or insult neutrally, do not tick `abuse/threat` (compare Section 2.8). Tick it if the post supports the threat or insult, or adds its own.
+- **Chants that call for a death:** tick `abuse/threat` on a chant such as "ওর ফাঁসি চাই" *(we want them hanged)*, and also label it `OTHER: Slogans`. If the post only reports the chant neutrally, do not tick.
 
 ### 2.11 Fixed phrases are not evidence (v0.4)
 

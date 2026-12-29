@@ -1,7 +1,7 @@
 # CampNet Propaganda Codebook
 
 - **Version:** 1 (draft)
-- **Date:** 2026-12-29
+- **Date:** 2026-12-30
 - **Status:** draft (supervisor review বাকি)
 - **লেখক:** [maintainer: @AbMehedi]
 - **Based on:** SemEval-2024 Task 4 (Dimitrov et al., 2024) এবং co-supervisor-এর feedback (December 2026)। Definition-গুলো SemEval-2021 Task 6 (Dimitrov et al., 2021) এবং SemEval-2023 Task 3-এর annotation guideline (Piskorski et al., 2023, JRC132862) থেকে নিয়ে দরকারমতো adapt করা হয়েছে। Full reference ইংরেজি file-এর Appendix B-তে আছে।

@@ -168,6 +168,8 @@ Post-এ irony বা sarcasm আছে, শুধু সেজন্য label �
 - এসবের *পাশাপাশি* post-এ যে technique আছে, সেটা label করুন: গালির ভেতরে label থাকলে → `NC`; "ওর ফাঁসি চাই"-এর মতো আলাদা দাঁড়ানো chant → `OTHER: Slogans` (Section ৪.৯)।
 - কোনো technique না থাকলে `NONE` দিন। Threat বা গালির জন্য `OTHER` **দেবেন না**।
 - এ রকম post-এ `abuse/threat` tick দিন, যাতে পরে filter করা যায়। এটা একটা flag, technique নয়। তাই post-এ কোনো technique না থাকলে `NONE`-ও tick দিন।
+- **অন্যের threat বা গালির খবর:** post যদি অন্য কারো threat বা গালি শুধু neutral ভাবে report করে, তাহলে `abuse/threat` tick দেবেন না (Section ২.৮-এর সঙ্গে মিলিয়ে দেখুন)। Post যদি সেই threat বা গালিকে support করে, অথবা নিজে থেকে threat বা গালি যোগ করে, তাহলে tick দিন।
+- **মৃত্যু চাওয়া chant:** "ওর ফাঁসি চাই"-এর মতো chant হলে `abuse/threat` tick দিন, সঙ্গে `OTHER: Slogans` label-ও দিন। Post যদি chant-টা শুধু neutral ভাবে report করে, তাহলে tick দেবেন না।
 
 ### ২.১১ Fixed phrase evidence নয় (v0.4)
 
