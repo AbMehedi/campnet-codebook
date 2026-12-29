@@ -1,0 +1,10 @@
+## Appendix B. References
+
+- Dimitrov, D., Alam, F., Hasanain, M., Hasnat, A., Silvestri, F., Nakov, P., & Da San Martino, G. (2024). SemEval-2024 Task 4: Multilingual Detection of Persuasion Techniques in Memes. In *Proceedings of the 18th International Workshop on Semantic Evaluation (SemEval-2024)*, pp. 2009–2026. [https://doi.org/10.18653/v1/2024.semeval-1.275](https://doi.org/10.18653/v1/2024.semeval-1.275)
+- Dimitrov, D., Bin Ali, B., Shaar, S., Alam, F., Silvestri, F., Firooz, H., Nakov, P., & Da San Martino, G. (2021). SemEval-2021 Task 6: Detection of Persuasion Techniques in Texts and Images. In *Proceedings of the 15th International Workshop on Semantic Evaluation (SemEval-2021)*, pp. 70–98. [https://doi.org/10.18653/v1/2021.semeval-1.7](https://doi.org/10.18653/v1/2021.semeval-1.7)
+- Piskorski, J., Stefanovitch, N., Da San Martino, G., & Nakov, P. (2023). SemEval-2023 Task 3: Detecting the Category, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup. In *Proceedings of the 17th International Workshop on Semantic Evaluation (SemEval-2023)*, pp. 2343–2361. [https://doi.org/10.18653/v1/2023.semeval-1.317](https://doi.org/10.18653/v1/2023.semeval-1.317)
+- Piskorski, J., Stefanovitch, N., Bausier, V.-A., et al. (2023). *News Categorization, Framing and Persuasion Techniques: Annotation Guidelines.* European Commission, Joint Research Centre, Technical Report JRC132862.
+- Evidence sources for v0.2 (external datasets, not pilot data):
+  - Raquib, F. H., Rahman, A. M., Fahim, M., et al. (2026). BanHADEX: Towards Explainable HAte Speech Detection in Bangla Using Human Annotated EXplanation. In *Proceedings of ACL 2026*.
+  - Romim, N., Ahmed, M., Islam, M. S., Sen Sharma, A., Talukder, H., & Amin, M. R. (2022). BD-SHS: A Benchmark Dataset for Learning to Detect Online Bangla Hate Speech in Different Social Contexts. In *Proceedings of LREC 2022*, pp. 5153–5162.
+  - Karim, M. R., Chakravarthi, B. R., McCrae, J. P., & Cochez, M. (2020). Classification Benchmarks for Under-resourced Bengali Language based on Multichannel Convolutional-LSTM Network. In *IEEE DSAA 2020*.

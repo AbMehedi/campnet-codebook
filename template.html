@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampNet codebook</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--side:light-dark(#eef4f3,#1b2224);--ink:light-dark(#17211f,#e6ecea);--soft:light-dark(#53625f,#a3b1ae);--line:light-dark(#cbd8d5,#35413f);--main:light-dark(#0b5d57,#7fd1c7);--on:light-dark(#fff,#0c1a18);--hit:light-dark(#fff1b8,#4d4212)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans","Noto Sans Bengali",system-ui,"Kalpurush","SolaimanLipi",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+header{background:light-dark(#0b5d57,#0e3b37);color:#fff;padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+header :focus-visible{outline-color:#fff}
+h1{font-size:18px;margin:0;line-height:1.3}
+#picks,#views{display:flex;flex-wrap:wrap;gap:4px}#views{flex:1}#picks{flex:1 0 100%}
+[hidden]{display:none!important}
+#doc{flex:1;min-height:0;overflow-y:auto;padding:20px 28px 60px}#doc>*{max-width:780px;margin-inline:auto}
+#doc h2{font-size:26px;line-height:1.25;margin:36px auto 8px}#doc h2:first-child{margin-top:0}#doc h3{font-size:19px;color:var(--main);margin:28px auto 6px}#doc h4{margin:18px auto 4px}
+#doc .hit{background:var(--hit);box-shadow:0 0 0 6px var(--hit)}
+#home{flex:1;min-height:0;overflow-y:auto;padding:clamp(28px,8vh,80px) 28px 60px}#home>*{max-width:780px;margin-inline:auto}
+#home h2{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 auto 14px}#home>p{font-size:18px;margin-block:0 10px}#home .small{font-size:15px;color:var(--soft)}
+#home h3{font-size:17px;color:var(--main);margin:34px auto 6px}
+#home .go{display:grid;border-top:1px solid var(--line);margin-top:30px}
+#home .go button{display:grid;grid-template-columns:200px minmax(0,1fr);gap:2px 16px;align-items:baseline;text-align:left;padding:14px 8px;border-bottom:1px solid var(--line)}
+#home .go button:hover{background:var(--side)}#home .go b{font-size:18px;color:var(--main)}
+#home .tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:0 20px}
+#home .tech button{display:flex;gap:12px;text-align:left;padding:7px 8px;border-radius:6px}#home .tech button:hover{background:var(--side)}#home .tech b{flex:0 0 66px;color:var(--main)}
+@media(max-width:600px){#home{padding-inline:16px}#home .go button{grid-template-columns:1fr}}
+#toc{display:flex;flex-wrap:wrap;gap:2px 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}#toc button{min-height:32px;text-align:left}
+#views button,#picks button,#langs button{min-height:36px;padding:0 12px;border-radius:6px;font-weight:600}
+#views button:hover:enabled,#picks button:hover:enabled,#langs button:hover{background:#ffffff26}
+#picks button:disabled{opacity:.45;cursor:default;font-weight:400}
+#views [aria-pressed=true],#picks [aria-pressed=true],#langs [aria-pressed=true]{background:#fff!important;color:#0b4a45}
+#langs{display:flex;gap:4px}
+#flow{border-bottom:1px solid var(--line);padding:0 20px}
+#flow summary{padding:8px 0;font-weight:600;cursor:pointer}
+#flow div{max-height:40vh;overflow:auto;max-width:80ch}
+main{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr)}
+#left,#panel{overflow-y:auto;overscroll-behavior:contain}
+#left{padding:20px 28px 60px}
+#left>*{max-width:72ch}
+#left h2{font-size:32px;line-height:1.15;margin:0 0 4px}
+#left h2 span{display:block;font-size:18px;font-weight:400;color:var(--soft);line-height:1.4}
+#left h3{font-size:17px;margin:22px 0 4px;color:var(--main)}
+#right{display:flex;flex-direction:column;background:var(--side);border-left:1px solid var(--line);min-height:0}
+#tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 12px}
+#tabs button{min-height:44px;padding:0 12px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
+#tabs [aria-selected=true]{color:var(--main);border-color:var(--main)}
+#close,#open{display:none}
+#panel{flex:1;padding:14px 20px 60px}
+#panel h3{font-size:15px;margin:20px 0 6px;color:var(--soft)}
+#panel h3:first-child{margin-top:0}
+#panel h4{margin:16px 0 4px}
+#panel details{background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-bottom:6px;padding:0 14px}
+#panel summary{padding:9px 0;font-weight:600;cursor:pointer}
+#panel details[open]{padding-bottom:8px}
+details.hit>summary{background:var(--hit);box-shadow:0 0 0 6px var(--hit);border-radius:2px}
+#torn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+#torn button{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600}
+#torn [aria-pressed=true]{background:var(--main);color:var(--on);border-color:var(--main)}
+p{margin:6px 0}ul,ol{margin:6px 0;padding-left:24px}li{margin:4px 0}
+i{color:var(--soft)}
+code{font:600 .94em/1.4 ui-monospace,"Liberation Mono",monospace;background:light-dark(#dfeae8,#2b3735);padding:1px 5px;border-radius:4px}
+.ref{color:var(--main);text-decoration:underline;text-underline-offset:3px}
+.wide{overflow-x:auto}table{border-collapse:collapse;font-size:14px;line-height:1.5;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;min-width:110px}
+th{background:var(--side)}
+blockquote{margin:8px 0;padding:8px 14px;background:var(--side)}
+@media(max-width:860px){
+header{justify-content:space-between}#doc{padding:16px}#views{order:1;flex:1 0 100%}#picks{order:2}#picks button,#views button{padding:0 9px}
+main{display:block;overflow:hidden;position:relative}
+#left{height:100%;padding:16px 16px 90px}
+#right{position:absolute;inset:0;border:0;visibility:hidden}
+.show #right{visibility:visible}
+#close{display:block;margin-left:auto}
+#open{display:block;position:absolute;right:16px;bottom:16px;background:var(--main);color:var(--on);min-height:44px;padding:0 18px;border-radius:8px;font-weight:600}
+.show #open{display:none}
+#panel,#flow,header{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1><button data-v="home">CampNet codebook</button></h1>
+<nav id="views" aria-label="Codebook parts"></nav>
+<div id="langs"><button data-l="en" lang="en">English</button><button data-l="bn" lang="bn">বাংলা</button></div>
+<nav id="picks" aria-label="Technique"></nav>
+</header>
+<details id="flow"><summary></summary><div></div></details>
+<main>
+<article id="left" tabindex="-1"></article>
+<aside id="right"><div id="tabs" role="tablist"></div><div id="panel" role="tabpanel" tabindex="-1"></div></aside>
+<button id="open"></button>
+</main>
+<article id="doc" tabindex="-1" hidden></article>
+<article id="home" tabindex="-1" hidden></article>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=s=>document.querySelector(s);
+const W={
+en:{home:{title:'How does a post try to persuade?',lead:'This codebook is the guide for labelling propaganda techniques in Bangla social media posts, in both text and images. It explains when each label applies and what counts as evidence.',sub:'We label how a post persuades. We do not judge whether its claims are true or its stance is right.',go:{learn:'Start here. The purpose and the general rules, read once.',label:'Keep open while working. Each technique, with its tie-breakers and rules beside it.',fix:'How to correct the machine-read text of an image before labelling.',about:'Paper definitions, changelog, glossary and references.'},tech:'The labels',note:'Version 1, draft. Supervisor review is pending. Based on SemEval-2024 Task 4.'},views:{label:'Label a post',learn:'Learn',fix:'Fix image text',about:'About'},flow:'Decision flow (Section 7)',tabs:{ties:'Tie-breakers',rules:'Rules',images:'Images',cues:'Cues'},forT:'For',other:'All others',torn:'Torn between',and:'and',lines:'No tie-breaker of its own. What the "Excludes" lists say:',none:'The codebook has no rule for this pair. Compare the two definitions; if you still cannot decide, tick Unsure and add a note.',near:'Not made for this pair, but these tests mention both labels:',close:'Back to',open:'Rules and tie-breakers',soon:'Not in this sample',
+groups:['What do I mark, and how much?','Whose words are these, and what do they mean?','Does this count at all?','Which boxes do I tick for the post?','AI tools and web search']},
+bn:{home:{title:'একটা post কীভাবে persuade করে?',lead:'বাংলা social media post-এর text আর ছবিতে propaganda technique চিনে label করার guide এটা। কোন label কখন দেবেন আর কোনটা evidence, সব এখানে পাবেন।',sub:'Post-টা কীভাবে persuade করছে, আমরা শুধু সেটাই label করি। Claim সত্য কি না বা stance ঠিক কি না, তা judge করি না।',go:{learn:'এখান থেকে শুরু করুন। উদ্দেশ্য আর general rules, একবার পুরোটা পড়ুন।',label:'কাজের সময় খোলা রাখুন। প্রতিটি technique-এর পাশেই তার tie-breaker আর rules।',fix:'Label করার আগে ছবির OCR text কীভাবে ঠিক করবেন।',about:'Paper-এর জন্য তথ্য, changelog, glossary আর reference।'},tech:'Label-গুলো',note:'Version 1, draft। Supervisor review বাকি। SemEval-2024 Task 4-এর ওপর ভিত্তি করে তৈরি।'},views:{label:'Post label করুন',learn:'আগে শিখুন',fix:'ছবির text ঠিক করুন',about:'About'},flow:'Decision flow (Section ৭)',tabs:{ties:'Tie-breaker',rules:'Rules',images:'ছবি',cues:'Cue list'},forT:'এই label-এর জন্য:',other:'বাকি সব',torn:'কোন দুটোর মধ্যে দ্বিধা?',and:'/',lines:'এই দুটোর জন্য আলাদা tie-breaker নেই। "কখন এই label দেবেন না" অংশে যা আছে:',none:'এই দুটো label নিয়ে codebook-এ আলাদা rule নেই। দুটোর definition মিলিয়ে দেখুন। তারপরও ঠিক করতে না পারলে Unsure tick দিয়ে একটা note লিখুন।',near:'এই test-গুলো ঠিক এই দুটোর জন্য নয়, তবে দুটো label-এর কথাই আছে:',close:'ফিরে যান:',open:'Rules ও tie-breaker',soon:'এই sample-এ নেই',
+groups:['কী mark করবেন, কতটুকু?','কথাটা কার, আর আসলে কী বোঝাচ্ছে?','এটা কি আদৌ ধরা হবে?','Post-এর জন্য কোন কোন tick দেবেন?','AI tool ও web search']}};
+let lang='en',cur=D.only[0],tab='ties',torn='',view='home';
+const home={1:'learn',2:'learn',6:'fix',8:'about',A:'about',B:'about'};
+try{if(W[localStorage.cbLang])lang=localStorage.cbLang}catch{}
+const L=()=>D.lang[lang],T=()=>W[lang];
+const item=(s,open)=>`<details data-n="${s.n}"${open?' open':''}><summary>${s.num} ${s.title}</summary>${s.html}</details>`;
+const get=n=>({n,...(L().ties[n]||L().rules[n])});
+function head(){
+ document.documentElement.lang=lang;
+ $('#views').innerHTML=Object.entries(T().views).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===view}">${v}</button>`).join('');
+ for(const q of ['#picks','#flow','main'])$(q).hidden=view!=='label';$('#doc').hidden=view==='label'||view==='home';$('#home').hidden=view!=='home';
+ $('#picks').innerHTML=D.ids.map(t=>`<button data-t="${t}" aria-pressed="${t===cur}"${D.only.includes(t)?'':` disabled title="${T().soon}"`}>${t}</button>`).join('');
+ document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('#flow summary').textContent=T().flow;$('#flow div').innerHTML=L().flow;$('#open').textContent=T().open;
+}
+function left(){$('#left').innerHTML=`<h2>${cur}<span>${L().labels[cur].title}</span></h2>${L().labels[cur].html}`}
+function pair(){
+ const p=L().pairs[cur+'-'+torn],own=p.own;let h='';
+ if(p.lines.length)h+=`<p>${T().lines}</p><ul>${p.lines.map(([x,e])=>`<li><b>${x}:</b> ${e}</li>`).join('')}</ul>`;
+ if(p.ties.length)h+=(own?'':`<p>${T().near}</p>`)+p.ties.map(n=>item(get(n),own)).join('');
+ return h||`<p>${T().none}</p>`;
+}
+function right(){
+ $('#tabs').innerHTML=Object.entries(T().tabs).map(([k,v])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${v}</button>`).join('')+`<button id="close">${T().close} ${cur}</button>`;
+ let h='';const forT=`<h3>${T().forT} ${cur}</h3>`;
+ if(tab==='ties'){
+  h=`<div id="torn"><span>${T().torn} <b>${cur}</b> ${T().and}</span>${D.ids.filter(t=>t!==cur).map(t=>`<button data-torn="${t}" aria-pressed="${t===torn}">${t}</button>`).join('')}</div>`;
+  if(torn)h+=pair();
+  else{const m=D.tieMap[cur];h+=L().tieIntro+forT+m.map((n,i)=>item(get(n),!i)).join('')+`<h3>${T().other}</h3>`+Object.keys(L().ties).filter(n=>!m.includes(n)).map(n=>item(get(n))).join('')}
+ }else if(tab==='rules'){
+  const m=D.ruleMap[cur];if(m.length)h=forT+m.map((n,i)=>item(get(n),!i)).join('');
+  D.groups.forEach((g,i)=>{const r=g.filter(n=>!m.includes(n));if(r.length)h+=`<h3>${T().groups[i]}</h3>`+r.map(n=>item(get(n))).join('')});
+ }else if(tab==='images')h=item(get(D.images),1);
+ else h=L().cues;
+ $('#panel').innerHTML=h;$('#panel').scrollTop=0;
+}
+function home1(){
+ const h=T().home;
+ $('#home').innerHTML=`<h2>${h.title}</h2><p>${h.lead}</p><p>${h.sub}</p><nav class="go">${Object.entries(h.go).map(([k,v])=>`<button data-v="${k}"><b>${T().views[k]}</b><span>${v}</span></button>`).join('')}</nav><h3>${h.tech}</h3><div class="tech">${D.only.map(t=>`<button data-t="${t}"><b>${t}</b><span>${L().labels[t].title}</span></button>`).join('')}</div><p class="small" style="margin-top:34px">${h.note}</p>`;
+}
+// The address holds the page (#learn, #SM), so Back works and a link can point at one technique.
+function put(){const h='#'+(view==='label'?cur:view);if(location.hash!==h)history.pushState(null,'',h)}
+function fromUrl(){
+ const h=location.hash.slice(1);
+ if(D.only.includes(h)){cur=h;torn='';view='label'}else view=T().views[h]&&h!=='label'?h:'home';
+ document.body.classList.remove('show');head();left();right();doc();
+}
+function doc(){
+ if(view==='home')return home1();
+ if(view==='label')return;
+ const d=$('#doc');d.innerHTML=L().docs[view];d.scrollTop=0;
+ const h=[...d.querySelectorAll('h2,h3')].filter(x=>view!=='about'||x.tagName==='H2');
+ if(h.length<2)return;
+ const t=document.createElement('nav');t.id='toc';
+ h.forEach(x=>{const b=document.createElement('button');b.className='ref';b.textContent=x.textContent;b.onclick=()=>jump(x);t.append(b)});
+ d.prepend(t);
+}
+function jump(x){
+ document.querySelectorAll('#doc .hit').forEach(y=>y.classList.remove('hit'));
+ x.classList.add('hit');$('#doc').scrollTop+=x.getBoundingClientRect().top-$('#doc').getBoundingClientRect().top-14;
+}
+let keep=[0,0];
+function show(v){
+ const P=[$('#left'),$('#panel')];if(view==='label')keep=P.map(x=>x.scrollTop);
+ view=v;document.body.classList.remove('show');head();doc();if(v==='label')P.forEach((x,i)=>x.scrollTop=keep[i]);put()}
+function go(n){
+ // In a reading tab stay there if the section is on it; beside a label, rules open on the right.
+ if(view!=='label'){const x=$(`#doc [data-n="${n}"]`);if(x)return jump(x);}
+ const inPane=n[0]==='4'||n==='5'||n.startsWith('2.');
+ if(!inPane&&home[n]){show(home[n]);const x=$(`#doc [data-n="${n}"]`);if(x)jump(x);return}
+ if(view!=='label')show('label');
+ if(n==='3')return;
+ if(n==='7'){$('#flow').open=true;return}
+ const inRight=n!=='4'&&n!=='5';torn='';
+ tab=n==='5'?'cues':n===D.images?'images':n[0]==='4'?'ties':'rules';
+ right();document.body.classList.add('show');
+ if(inRight){const d=$(`#panel [data-n="${n}"]`);document.querySelectorAll('#panel details').forEach(x=>x.open=x===d);d.classList.add('hit');$('#panel').scrollTop=d.offsetTop-$('#panel').offsetTop-12}
+ $('#panel').focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ref)go(d.ref);
+ else if(d.v)show(d.v);
+ else if(d.t){view='label';cur=d.t;torn='';document.body.classList.remove('show');head();left();right();$('#left').scrollTop=0;put()}
+ else if(d.l){lang=d.l;try{localStorage.cbLang=lang}catch{}const y=$('#left').scrollTop;const z=$('#doc').scrollTop;head();left();right();doc();$('#left').scrollTop=y;$('#doc').scrollTop=z}
+ else if(d.tab){tab=d.tab;right()}
+ else if(d.torn){torn=torn===d.torn?'':d.torn;right()}
+ else if(b.id==='open')document.body.classList.add('show');
+ else if(b.id==='close')document.body.classList.remove('show');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('show')});
+addEventListener('popstate',fromUrl);
+fromUrl();
+}
+</script>
+</body>
+</html>
