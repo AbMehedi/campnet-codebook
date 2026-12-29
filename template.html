@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CampNet codebook</title>
+<script>try{const t=localStorage.cbTheme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--side:light-dark(#eef4f3,#1b2224);--ink:light-dark(#17211f,#e6ecea);--soft:light-dark(#53625f,#a3b1ae);--line:light-dark(#cbd8d5,#35413f);--main:light-dark(#0b5d57,#7fd1c7);--on:light-dark(#fff,#0c1a18);--hit:light-dark(#fff1b8,#4d4212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans","Noto Sans Bengali",system-ui,"Kalpurush","SolaimanLipi",sans-serif}
@@ -34,6 +36,7 @@ h1{font-size:18px;margin:0;line-height:1.3}
 #picks button:disabled{opacity:.45;cursor:default;font-weight:400}
 #views [aria-pressed=true],#picks [aria-pressed=true],#langs [aria-pressed=true]{background:#fff!important;color:#0b4a45}
 #langs{display:flex;gap:4px}
+#theme{min-height:36px;padding:0 12px;border:1px solid #ffffff80;border-radius:6px;font-weight:600;white-space:nowrap}#theme:hover{background:#ffffff26}
 #flow{border-bottom:1px solid var(--line);padding:0 20px}
 #flow summary{padding:8px 0;font-weight:600;cursor:pointer}
 #flow div{max-height:40vh;overflow:auto;max-width:80ch}
@@ -69,7 +72,7 @@ th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-alig
 th{background:var(--side)}
 blockquote{margin:8px 0;padding:8px 14px;background:var(--side)}
 @media(max-width:860px){
-header{justify-content:space-between}#doc{padding:16px}#views{order:1;flex:1 0 100%}#picks{order:2}#picks button,#views button{padding:0 9px}
+header{justify-content:space-between}#doc{padding:16px}#views{order:1;flex:1 0 100%}#picks{order:2}#theme{margin-left:auto;padding:0 9px}#theme span{display:none}#langs button{padding:0 8px}header{column-gap:8px}#picks button,#views button{padding:0 9px}
 main{display:block;overflow:hidden;position:relative}
 #left{height:100%;padding:16px 16px 90px}
 #right{position:absolute;inset:0;border:0;visibility:hidden}
@@ -85,6 +88,7 @@ main{display:block;overflow:hidden;position:relative}
 <header>
 <h1><button data-v="home">CampNet codebook</button></h1>
 <nav id="views" aria-label="Codebook parts"></nav>
+<button id="theme"></button>
 <div id="langs"><button data-l="en" lang="en">English</button><button data-l="bn" lang="bn">বাংলা</button></div>
 <nav id="picks" aria-label="Technique"></nav>
 </header>
@@ -108,6 +112,10 @@ groups:['কী mark করবেন, কতটুকু?','কথাটা ক�
 let lang='en',cur=D.only[0],tab='ties',torn='',view='home';
 const home={1:'learn',2:'learn',6:'fix',8:'about',A:'about',B:'about'};
 try{if(W[localStorage.cbLang])lang=localStorage.cbLang}catch{}
+const system=matchMedia('(prefers-color-scheme: dark)');
+const dark=()=>(document.documentElement.dataset.theme||(system.matches?'dark':'light'))==='dark';
+function theme(){const t=dark()?'Light':'Dark';$('#theme').innerHTML=t+'<span> mode</span>';$('#theme').setAttribute('aria-label',t+' mode')}
+system.addEventListener('change',theme);
 const L=()=>D.lang[lang],T=()=>W[lang];
 const item=(s,open)=>`<details data-n="${s.n}"${open?' open':''}><summary>${s.num} ${s.title}</summary>${s.html}</details>`;
 const get=n=>({n,...(L().ties[n]||L().rules[n])});
@@ -191,10 +199,12 @@ document.addEventListener('click',e=>{
  else if(d.l){lang=d.l;try{localStorage.cbLang=lang}catch{}const y=$('#left').scrollTop;const z=$('#doc').scrollTop;head();left();right();doc();$('#left').scrollTop=y;$('#doc').scrollTop=z}
  else if(d.tab){tab=d.tab;right()}
  else if(d.torn){torn=torn===d.torn?'':d.torn;right()}
+ else if(b.id==='theme'){const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.cbTheme=t}catch{}theme()}
  else if(b.id==='open')document.body.classList.add('show');
  else if(b.id==='close')document.body.classList.remove('show');
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('show')});
+theme();
 addEventListener('popstate',fromUrl);
 fromUrl();
 }
