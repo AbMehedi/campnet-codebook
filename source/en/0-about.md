@@ -19,12 +19,12 @@
 | Reader | Read before starting | Keep open while working |
 |---|---|---|
 | Annotator | Section 1, Section 2, Section 6 (once, fully) | Section 7 decision flow, Section 3 label blocks, Section 4 when torn between two labels, Section 5 cue list |
-| Adjudicator | everything | Section 4 tie-breakers, Section 8 changelog |
-| Maintainer / paper | everything + Appendix B | Section 8 changelog |
+| Adjudicator | everything | Section 4 tie-breakers |
+| Maintainer / paper | everything + Appendix B | - |
 
 **Conventions used in this document.**
 
-- `LL`, `NC`, … are **technique IDs**. They are fixed: never renamed, never reused (Section 8).
+- `LL`, `NC`, … are **technique IDs**. They are fixed: never renamed, never reused.
 - A tag such as (v0.4) in a section heading shows the version in which that section was added or decided.
 - *(invented)* marks a **made-up example**. "ক-দল" (Party A), "খ-দল" (Party B) and "অমুক নেতা" (Leader X) are fictional. Bangla examples are followed by an English gloss in *italics*.
 - Figures such as "in real comments, 9 of 10 sampled uses" come from published Bangla comment datasets, mainly BANHADEX and BD-SHS (Section 5). They describe comments, not page posts, come from one annotator, and are only indicative.

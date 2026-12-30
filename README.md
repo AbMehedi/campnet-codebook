@@ -10,22 +10,34 @@ It is available in English and Bangla.
 ## What is in it
 
 - **Learn:** the purpose and the general rules.
-- **Label a post:** each technique, with its tie-breakers and rules beside it.
+- **Label a post:** start from what you are unsure about. Each technique has its tie-breakers and rules beside it.
+- **Compare two labels:** one page for every pair, with both definitions and what the codebook says.
 - **Fix image text:** how to correct the machine-read text of an image.
 - **Join us:** how to apply as an annotator.
-- **About:** definitions for the paper, changelog, glossary and references.
+- **About:** definitions for the paper, glossary and references.
 
 The labels are based on SemEval-2024 Task 4. The full references are in
 [`source/en/B-references.md`](source/en/B-references.md).
 
 ## Changing the codebook
 
-The text is in [`source/en`](source/en) and [`source/bn`](source/bn). Edit the Markdown, not
-`index.html`, and make the same change in both languages. If they differ, the English version is
-authoritative. Then rebuild the page (Python 3, no other packages needed):
+The text is in [`source/en`](source/en) and [`source/bn`](source/bn). Edit the Markdown there, and
+make the same change in both languages. If they differ, the English version is authoritative.
+
+`make_pages.py` arranges that text into pages, and [Zensical](https://zensical.org/) builds the site:
 
 ```sh
-python3 build.py
+pip install -r requirements.txt
+python3 make_pages.py
+zensical build -f zensical.en.toml --clean
+zensical build -f zensical.bn.toml --clean
+python3 -m http.server -d site        # then open http://localhost:8000
 ```
+
+The layout is in [`web`](web): the settings, the stylesheet and a small script. `docs/`, `site/` and
+the two `zensical.*.toml` files are written by these commands, so never edit them.
+
+Every push to `main` builds and publishes the site. This needs **Settings → Pages → Source** set to
+**GitHub Actions**.
 
 Never add real posts, comments or images: use invented examples only.

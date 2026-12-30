@@ -176,7 +176,7 @@ Every block has the same fields in the same order. **Evidence type** says where 
   - The writer's own identity as a credential ("আমি মুসলিম হয়ে বলছি …" *as a Muslim, I say …*) → not FW, unless the post asks the audience to act because of their shared identity.
   - "চেতনা" used sarcastically → `NC`, `LL` or `OTHER: Whataboutism`, not FW. In real comments, 8 of 10 sampled uses were sarcastic.
   - A chant such as "… জিন্দাবাদ" with no argued reason → `OTHER: Slogans`.
-- **Often co-occurs with:** FP, TE, LL, NC → Section 4.2 (FP/FW), Section 4.5 (TE/FW), Section 4.7 (NC/FW). Watch it against the merge rule (Section 8).
+- **Often co-occurs with:** FP, TE, LL, NC → Section 4.2 (FP/FW), Section 4.5 (TE/FW), Section 4.7 (NC/FW). Watch it against the merge rule.
 - **Invented illustration:**
   - ✔ positive: "**সত্যিকারের দেশপ্রেমিক বাঙালি হলে** এই পণ্য বর্জন করুন!" *(If you are a true patriotic Bengali, boycott this product!)* → span: "সত্যিকারের দেশপ্রেমিক বাঙালি হলে … বর্জন করুন". *(invented)*
   - ✔ positive (religious identity): "**একজন মুসলমান হিসেবে আমাদের** সবার অমুক কোম্পানির পণ্য **বর্জন করা উচিত**।" *(As Muslims, we should all boycott company X's products.)* → span: "একজন মুসলমান হিসেবে আমাদের … বর্জন করা উচিত". *(invented)*

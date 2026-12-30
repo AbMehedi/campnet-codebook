@@ -1,2 +1,6 @@
 __pycache__/
-codebook-sample.html
+# Written by make_pages.py and Zensical
+docs/
+site/
+zensical.*.toml
+.cache/

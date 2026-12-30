@@ -1,0 +1,48 @@
+# Settings for both languages. make_pages.py fills in the {…} parts and the menu.
+[project]
+site_name = "CampNet codebook"
+site_author = "AbMehedi"
+site_description = "A guide for labelling propaganda techniques in Bangla social media posts, in text and images."
+site_url = "https://abmehedi.github.io/campnet-codebook/{url}"
+docs_dir = "docs/{lang}"
+site_dir = "{site}"
+extra_css = ["assets/codebook.css"]
+extra_javascript = ["assets/codebook.js"]
+nav = [
+{nav}]
+
+[project.theme]
+language = "{lang}"
+custom_dir = "web/overrides"
+font = false
+features = ["navigation.sections", "search.highlight", "toc.follow"]
+icon.logo = "lucide/book-open"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Light mode"
+
+[[project.extra.alternate]]
+name = "English"
+link = "https://abmehedi.github.io/campnet-codebook/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "বাংলা"
+link = "https://abmehedi.github.io/campnet-codebook/bn/"
+lang = "bn"
+
+[project.markdown_extensions]
+attr_list = {}
+md_in_html = {}
+sane_lists = {}
+tables = {}
+toc.permalink = false

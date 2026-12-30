@@ -170,7 +170,7 @@
   - Writer নিজের identity-কে credential হিসেবে দেখাচ্ছেন ("আমি মুসলিম হয়ে বলছি …") → `FW` নয়। তবে সেই shared identity-র কারণে reader-কে কিছু করতে বললে `FW`।
   - ব্যঙ্গ করে বলা "চেতনা" → `NC`, `LL` বা `OTHER: Whataboutism`, `FW` নয়। Real comment-এ ১০টি sample-এর ৮টিই ছিল ব্যঙ্গ।
   - কোনো reason ছাড়া "… জিন্দাবাদ" ধরনের slogan → `OTHER: Slogans`।
-- **যেসব label-এর সঙ্গে প্রায়ই আসে:** FP, TE, LL, NC → Section ৪.২ (FP/FW), Section ৪.৫ (TE/FW), Section ৪.৭ (NC/FW)। Merge rule-এর (Section ৮) জন্য এদিকে নজর রাখুন।
+- **যেসব label-এর সঙ্গে প্রায়ই আসে:** FP, TE, LL, NC → Section ৪.২ (FP/FW), Section ৪.৫ (TE/FW), Section ৪.৭ (NC/FW)। Merge rule-এর জন্য এদিকে নজর রাখুন।
 - **Example (বানানো):**
   - ✔ positive: "**সত্যিকারের দেশপ্রেমিক বাঙালি হলে** এই পণ্য **বর্জন করুন**!" → span: "সত্যিকারের দেশপ্রেমিক বাঙালি হলে … বর্জন করুন"। *(বানানো)*
   - ✔ positive (religious identity): "**একজন মুসলমান হিসেবে আমাদের** সবার অমুক কোম্পানির পণ্য **বর্জন করা উচিত**।" → span: "একজন মুসলমান হিসেবে আমাদের … বর্জন করা উচিত"। *(বানানো)*

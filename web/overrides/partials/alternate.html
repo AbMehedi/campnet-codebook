@@ -1,0 +1,12 @@
+{#- Both languages in view, each linking to this same page in that language. -#}
+<div class="cb-langs">
+  {%- for alt in config.extra.alternate %}
+  {%- if alt.lang == config.theme.language %}
+  <span lang="{{ alt.lang }}" aria-current="true">{{ alt.name }}</span>
+  {%- elif alt.lang == "bn" %}
+  <a href="{{ base_url }}/bn/{{ page.url if page else '' }}" lang="bn" hreflang="bn">{{ alt.name }}</a>
+  {%- else %}
+  <a href="{{ base_url }}/../{{ page.url if page else '' }}" lang="en" hreflang="en">{{ alt.name }}</a>
+  {%- endif %}
+  {%- endfor %}
+</div>

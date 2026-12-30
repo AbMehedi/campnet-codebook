@@ -19,5 +19,5 @@
 | Reader | কাজ শুরুর আগে পড়ুন | কাজের সময় খোলা রাখুন |
 |---|---|---|
 | Annotator | Section ১, Section ২, Section ৬ (একবার, পুরোটা) | Section ৭ decision flow, Section ৩ label block, দুই label-এর মধ্যে আটকে গেলে Section ৪, Section ৫ cue list |
-| Adjudicator | সবকিছু | Section ৪ tie-breaker, Section ৮ changelog |
-| Maintainer / paper | সবকিছু + ইংরেজি file-এর Appendix B | Section ৮ changelog |
+| Adjudicator | সবকিছু | Section ৪ tie-breaker |
+| Maintainer / paper | সবকিছু + ইংরেজি file-এর Appendix B | - |
