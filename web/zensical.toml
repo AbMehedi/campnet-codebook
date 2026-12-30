@@ -15,7 +15,7 @@ nav = [
 language = "{lang}"
 custom_dir = "web/overrides"
 font = false
-features = ["navigation.sections", "search.highlight", "toc.follow"]
+features = ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.sections", "search.highlight", "toc.follow"]
 icon.logo = "lucide/book-open"
 
 [[project.theme.palette]]

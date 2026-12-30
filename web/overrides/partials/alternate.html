@@ -1,4 +1,11 @@
 {#- Both languages in view, each linking to this same page in that language. -#}
+<script>
+  // Before the page is drawn: put the divider where it was left
+  try {
+    for (const [key, name] of [["cbSplitRows", "--split-rows"], ["cbSplitColumns", "--split-columns"]])
+      if (localStorage[key] > 0) document.documentElement.style.setProperty(name, localStorage[key] + "%")
+  } catch { }
+</script>
 <div class="cb-langs">
   {%- for alt in config.extra.alternate %}
   {%- if alt.lang == config.theme.language %}
